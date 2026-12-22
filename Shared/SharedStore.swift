@@ -9,13 +9,17 @@ func L(_ czech: String, _ english: String) -> String {
 /// Nastavení a API klíč společné pro aplikaci a klávesnici.
 enum SharedStore {
     private static let baseGroup = "group.cz.berwiin.diktuj"
-    private static let service = "cz.berwiin.diktuj.groq"
     private static let account = "api-key"
 
+    #if os(iOS)
     /// SideStore při podpisu přidá k App Group ID týmu, proto se skutečný název hledá až za běhu.
     static let groupID: String? = candidateGroups().first {
         FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: $0) != nil
     }
+    #else
+    /// Na Macu je jen jedna aplikace, není s kým sdílet.
+    static let groupID: String? = nil
+    #endif
 
     static let defaults: UserDefaults = groupID.flatMap { UserDefaults(suiteName: $0) } ?? .standard
 
@@ -50,14 +54,14 @@ enum SharedStore {
 
     enum SaveResult { case shared, localOnly, failed }
 
-    private static var baseQuery: [String: Any] {
+    private static func keychainItem(_ provider: Provider) -> [String: Any] {
         [kSecClass as String: kSecClassGenericPassword,
-         kSecAttrService as String: service,
+         kSecAttrService as String: "cz.berwiin.diktuj.\(provider.rawValue)",
          kSecAttrAccount as String: account]
     }
 
-    static func loadKey() -> String? {
-        var query = baseQuery
+    static func loadKey(_ provider: Provider) -> String? {
+        var query = keychainItem(provider)
         query[kSecReturnData as String] = true
         query[kSecMatchLimit as String] = kSecMatchLimitOne
         var item: CFTypeRef?
@@ -68,11 +72,13 @@ enum SharedStore {
         return key
     }
 
-    static func saveKey(_ key: String) -> SaveResult {
-        deleteKey()
-        var attributes = baseQuery
+    static func saveKey(_ key: String, for provider: Provider) -> SaveResult {
+        deleteKey(provider)
+        var attributes = keychainItem(provider)
         attributes[kSecValueData as String] = Data(key.utf8)
+        #if os(iOS)
         attributes[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+        #endif
         if let groupID {
             var shared = attributes
             shared[kSecAttrAccessGroup as String] = groupID
@@ -81,24 +87,25 @@ enum SharedStore {
         return SecItemAdd(attributes as CFDictionary, nil) == errSecSuccess ? .localOnly : .failed
     }
 
-    static func deleteKey() {
-        SecItemDelete(baseQuery as CFDictionary)
+    static func deleteKey(_ provider: Provider) {
+        SecItemDelete(keychainItem(provider) as CFDictionary)
     }
 
-    /// Předpona, podle které klávesnice pozná klíč předaný přes schránku.
-    static let pasteboardPrefix = "diktuj-key:"
+    static var hasAnyKey: Bool { Provider.allCases.contains { loadKey($0) != nil } }
+
+    /// Předpona, podle které klávesnice pozná klíče předané přes schránku.
+    static let pasteboardPrefix = "diktuj-keys:"
 
     // MARK: - Nastavení
 
     enum Keys {
         static let interface = "interface"
         static let language = "language"
-        static let model = "model"
+        static let provider = "provider"
         static let autoStart = "autoStart"
         static let returnAfter = "returnAfter"
     }
 
-    static let defaultModel = "whisper-large-v3"
     static let defaultLanguage = "cs"
 
     static var interfaceIsCzech: Bool {
@@ -115,7 +122,7 @@ enum SharedStore {
         get { defaults.string(forKey: Keys.language) ?? defaultLanguage }
         set { defaults.set(newValue, forKey: Keys.language) }
     }
-    static var model: String { defaults.string(forKey: Keys.model) ?? defaultModel }
+    static var provider: Provider { Provider(rawValue: defaults.string(forKey: Keys.provider) ?? "") ?? .groq }
     static var autoStart: Bool { defaults.bool(forKey: Keys.autoStart) }
     static var returnAfter: Bool { defaults.bool(forKey: Keys.returnAfter) }
 }

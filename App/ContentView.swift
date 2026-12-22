@@ -6,8 +6,7 @@ import UniformTypeIdentifiers
 struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
 
-    @State private var keyInput = ""
-    @State private var hasKey = SharedStore.loadKey() != nil
+    @State private var savedKeys = Provider.withKey
     @State private var needsHandover = SharedStore.groupID == nil
     @State private var keyMessage = ""
     @State private var microphone = AVAudioApplication.shared.recordPermission
@@ -15,7 +14,7 @@ struct ContentView: View {
 
     @AppStorage(SharedStore.Keys.interface, store: SharedStore.defaults) private var interface = "system"
     @AppStorage(SharedStore.Keys.language, store: SharedStore.defaults) private var language = SharedStore.defaultLanguage
-    @AppStorage(SharedStore.Keys.model, store: SharedStore.defaults) private var model = SharedStore.defaultModel
+    @AppStorage(SharedStore.Keys.provider, store: SharedStore.defaults) private var provider = Provider.groq.rawValue
     @AppStorage(SharedStore.Keys.autoStart, store: SharedStore.defaults) private var autoStart = false
     @AppStorage(SharedStore.Keys.returnAfter, store: SharedStore.defaults) private var returnAfter = false
 
@@ -40,35 +39,42 @@ struct ContentView: View {
 
     private var keySection: some View {
         Section {
-            if hasKey {
-                Label(L("Klíč je uložený", "Key saved"), systemImage: "checkmark.circle.fill")
-                    .foregroundStyle(.green)
-                if needsHandover {
-                    Button(L("Předat klíč klávesnici přes schránku", "Hand the key to the keyboard via clipboard"),
-                           action: handOverKey)
+            ForEach(Provider.allCases) { item in
+                NavigationLink {
+                    Form {
+                        KeyEditor(provider: item) { result in
+                            savedKeys = Provider.withKey
+                            if result == .localOnly { needsHandover = true }
+                        }
+                    }
+                    .navigationTitle(item.name)
+                    .navigationBarTitleDisplayMode(.inline)
+                } label: {
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack {
+                            Text(item.name)
+                            Spacer()
+                            if savedKeys.contains(item) {
+                                Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                                    .accessibilityLabel(L("Klíč je uložený", "Key saved"))
+                            }
+                        }
+                        Text(item.freeAllowance).font(.footnote).foregroundStyle(.secondary)
+                    }
                 }
-                Button(L("Smazat klíč", "Delete key"), role: .destructive) {
-                    SharedStore.deleteKey()
-                    hasKey = false
-                    keyMessage = ""
-                }
-            } else {
-                Link(L("Vytvořit klíč zdarma na groq.com", "Create a free key at groq.com"),
-                     destination: URL(string: "https://console.groq.com/keys")!)
-                SecureField(L("API klíč Groq", "Groq API key"), text: $keyInput)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                Button(L("Uložit do Klíčenky", "Save to Keychain"), action: saveKey)
-                    .disabled(trimmedKey.isEmpty)
+            }
+            if needsHandover, !savedKeys.isEmpty {
+                Button(L("Předat klíče klávesnici přes schránku", "Hand the keys to the keyboard via clipboard"),
+                       action: handOverKeys)
             }
             if !keyMessage.isEmpty {
                 Text(keyMessage).font(.footnote).foregroundStyle(.secondary)
             }
         } header: {
-            Text(L("1. API klíč", "1. API key"))
+            Text(L("1. Bezplatné přepisy", "1. Free transcription"))
         } footer: {
-            Text(L("Nahrávky se posílají k přepisu do služby Groq.",
-                   "Recordings are sent to Groq for transcription."))
+            Text(L("Stačí jeden klíč. S více klíči se při chybě nebo vyčerpaném limitu použije další služba, které se pak pošle tatáž nahrávka.",
+                   "One key is enough. With more keys, the next service gets the same recording when one fails or runs out."))
         }
     }
 
@@ -124,9 +130,8 @@ struct ContentView: View {
                 Text("Čeština").tag("cs")
                 Text("English").tag("en")
             }
-            Picker(L("Přepis", "Transcription"), selection: $model) {
-                Text(L("Přesnější", "More accurate")).tag("whisper-large-v3")
-                Text(L("Rychlejší", "Faster")).tag("whisper-large-v3-turbo")
+            Picker(L("Přepisuje", "Transcribed by"), selection: $provider) {
+                ForEach(Provider.allCases) { Text($0.name).tag($0.rawValue) }
             }
             Toggle(L("Nahrávat hned po přepnutí", "Record right after switching"), isOn: $autoStart)
             Toggle(L("Po vložení přepnout klávesnici", "Switch keyboard after inserting"), isOn: $returnAfter)
@@ -140,32 +145,15 @@ struct ContentView: View {
         }
     }
 
-    private var trimmedKey: String { keyInput.trimmingCharacters(in: .whitespacesAndNewlines) }
-
-    private func saveKey() {
-        switch SharedStore.saveKey(trimmedKey) {
-        case .shared:
-            keyMessage = ""
-            needsHandover = false
-        case .localOnly:
-            needsHandover = true
-            keyMessage = L("Klíč je uložený jen v aplikaci. Předej ho klávesnici tlačítkem výše.",
-                           "The key is saved only in the app. Hand it to the keyboard with the button above.")
-        case .failed:
-            keyMessage = L("Klíč se nepodařilo uložit.", "The key could not be saved.")
-            return
-        }
-        keyInput = ""
-        hasKey = true
-    }
-
-    private func handOverKey() {
-        guard let key = SharedStore.loadKey() else { return }
+    private func handOverKeys() {
+        var keys: [String: String] = [:]
+        for item in Provider.allCases { keys[item.rawValue] = SharedStore.loadKey(item) }
+        guard let data = try? JSONEncoder().encode(keys), let json = String(data: data, encoding: .utf8) else { return }
         UIPasteboard.general.setItems(
-            [[UTType.utf8PlainText.identifier: SharedStore.pasteboardPrefix + key]],
+            [[UTType.utf8PlainText.identifier: SharedStore.pasteboardPrefix + json]],
             options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(120)])
-        keyMessage = L("Do dvou minut přepni na klávesnici Diktuj a klepni na mikrofon. Klíč si převezme a schránku smaže.",
-                       "Within two minutes switch to the Diktuj keyboard and tap the microphone. It takes the key and clears the clipboard.")
+        keyMessage = L("Do dvou minut přepni na klávesnici Diktuj a klepni na mikrofon. Klíče si převezme a schránku smaže.",
+                       "Within two minutes switch to the Diktuj keyboard and tap the microphone. It takes the keys and clears the clipboard.")
     }
 
     private func openSettings() {

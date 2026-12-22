@@ -5,7 +5,7 @@ import UIKit
 final class KeyboardViewController: UIInputViewController {
     private enum Phase { case idle, starting, recording, transcribing }
 
-    private static let maxSeconds = 300.0
+    private static let maxSeconds = 180.0
     private static let bytesPerSecond = WebAudioCapture.sampleRate * 2
 
     private let capture = WebAudioCapture()
@@ -80,7 +80,7 @@ final class KeyboardViewController: UIInputViewController {
 
     private func autoStartIfNeeded() {
         guard wantsAutoStart, isOnScreen, capture.isReady, phase == .idle,
-              pendingAudio == nil, SharedStore.loadKey() != nil else { return }
+              pendingAudio == nil, SharedStore.hasAnyKey else { return }
         wantsAutoStart = false
         startRecording()
     }
@@ -105,7 +105,7 @@ final class KeyboardViewController: UIInputViewController {
             return setStatus(L("Otevři aplikaci Diktuj a povol mikrofon.",
                                "Open the Diktuj app and allow the microphone."))
         }
-        guard SharedStore.loadKey() != nil || importKeyFromPasteboard() else {
+        guard SharedStore.hasAnyKey || importKeysFromPasteboard() else {
             return setStatus(missingKeyText)
         }
         audio = Data()
@@ -122,14 +122,17 @@ final class KeyboardViewController: UIInputViewController {
     }
 
     /// Záložní cesta, když podpis aplikace nedovolí sdílet Klíčenku.
-    private func importKeyFromPasteboard() -> Bool {
+    private func importKeysFromPasteboard() -> Bool {
         guard UIPasteboard.general.hasStrings,
-              let text = UIPasteboard.general.string, text.hasPrefix(SharedStore.pasteboardPrefix)
+              let text = UIPasteboard.general.string, text.hasPrefix(SharedStore.pasteboardPrefix),
+              let keys = try? JSONDecoder().decode(
+                [String: String].self, from: Data(text.dropFirst(SharedStore.pasteboardPrefix.count).utf8))
         else { return false }
-        let key = String(text.dropFirst(SharedStore.pasteboardPrefix.count))
-        guard !key.isEmpty, SharedStore.saveKey(key) != .failed else { return false }
+        for (name, key) in keys {
+            if let provider = Provider(rawValue: name) { _ = SharedStore.saveKey(key, for: provider) }
+        }
         UIPasteboard.general.items = []
-        return true
+        return SharedStore.hasAnyKey
     }
 
     private func received(_ data: Data, rms: Float) {
@@ -175,19 +178,15 @@ final class KeyboardViewController: UIInputViewController {
     // MARK: - Přepis
 
     private func transcribe(_ data: Data) {
-        guard let key = SharedStore.loadKey() else {
-            phase = .idle
-            return setStatus(missingKeyText)
-        }
-        let transcriber = Transcriber(apiKey: key, model: SharedStore.model, language: SharedStore.language)
         pendingAudio = data
         audio = Data()
         setStatus(L("Přepisuju", "Transcribing"))
         phase = .transcribing
         Task { @MainActor [weak self] in
             do {
-                let text = try await transcriber.transcribe(data)
-                self?.finish(with: text)
+                let result = try await Transcriber.transcribe(
+                    data, language: SharedStore.language, preferred: SharedStore.provider)
+                self?.finish(with: result)
             } catch {
                 self?.setStatus(error.localizedDescription)
                 self?.phase = .idle
@@ -195,7 +194,8 @@ final class KeyboardViewController: UIInputViewController {
         }
     }
 
-    private func finish(with text: String) {
+    private func finish(with result: Transcription) {
+        let text = result.text
         guard isOnScreen else {
             // Nahrávka zůstává v pendingAudio, takže jde přepsat znovu.
             setStatus(L("Klávesnice se schovala dřív, než přišel text.", "The keyboard closed before the text arrived."))
@@ -207,7 +207,11 @@ final class KeyboardViewController: UIInputViewController {
             setStatus(L("Nerozuměl jsem žádným slovům.", "I could not make out any words."))
         } else {
             insertDictation(text)
-            showHint()
+            if result.provider == SharedStore.provider {
+                showHint()
+            } else {
+                setStatus(L("Přepsáno přes", "Transcribed by") + " " + result.provider.name)
+            }
             UINotificationFeedbackGenerator().notificationOccurred(.success)
         }
         phase = .idle

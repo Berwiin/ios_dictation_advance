@@ -3,3 +3,4 @@ Generated/
 *.xcodeproj
 *.ipa
 .DS_Store
+*.dmg
