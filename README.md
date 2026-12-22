@@ -1,32 +1,79 @@
-# Diktuj
+<p align="center"><img src="docs/diktuj-cs.png" alt="Diktuj, diktovací klávesnice pro iPhone. Ilustrace klávesnice s mikrofonem." width="100%"></p>
 
-**Česky** · [English](#english)
+<p align="center">
+  <a href="https://github.com/Berwiin/ios_dictation_advance/releases/latest/download/Diktuj.ipa"><img src="https://img.shields.io/badge/iPhone-Stáhnout_IPA-ee6a1c?style=for-the-badge&logo=apple&logoColor=white" alt="Stáhnout pro iPhone"></a>
+  <a href="https://github.com/Berwiin/ios_dictation_advance/releases/latest/download/Diktuj-Mac-AppleSilicon.dmg"><img src="https://img.shields.io/badge/Mac_Apple_silicon-Stáhnout_DMG-22160c?style=for-the-badge&logo=apple&logoColor=white" alt="Stáhnout pro Mac"></a>
+</p>
 
-Klávesnice pro iPhone na diktování. Přepneš na ni glóbusem, klepneš na mikrofon, mluvíš a text se i s čárkami a otazníky vloží tam, kde píšeš. Přepisuje jedna ze čtyř služeb s bezplatným tarifem nebo kreditem: Groq Whisper, Google Gemini, ElevenLabs Scribe nebo Deepgram Nova. Když jedné dojde limit, použije se další, ke které máš klíč. Je tu i verze pro Mac s Apple silicon.
+<p align="center"><b>Česky</b> · <a href="README.en.md">English</a></p>
 
-1. V **Releases** stáhni `Diktuj.ipa` a otevři ji v SideStore. Když se zeptá na App Extensions, **nech je**, klávesnice je rozšíření.
+Diktovací klávesnice pro iPhone a aplikace do horní lišty na Macu. Mluvíš a text se i s interpunkcí vloží tam, kde právě píšeš: do Zpráv, Poznámek nebo mailu.
+
+## Co umí
+
+* **Diktuje přímo v klávesnici**, bez přeskakování do jiné aplikace.
+* **Česky, slovensky a anglicky.** Jazyk diktování přepneš jedním tlačítkem.
+* **Čtyři služby s bezplatným tarifem nebo kreditem.** Když jedna selže nebo jí dojde limit, použije se další, ke které máš klíč.
+* **Vrátí poslední diktát** a po chybě pošle nahrávku znovu.
+
+## Instalace na iPhone
+
+Potřebuješ iOS 17 nebo novější a SideStore.
+
+1. Stáhni `Diktuj.ipa` a otevři ji v SideStore. Když se zeptá na App Extensions, **nech je**, klávesnice je rozšíření.
 2. Otevři Diktuj, vyber službu, vlož její klíč a povol mikrofon.
-3. Nastavení, Obecné, Klávesnice, Klávesnice, Přidat novou klávesnici, **Diktuj**. Pak na ni klepni a zapni **Povolit plný přístup**.
+3. Jdi do Nastavení, Obecné, Klávesnice, Klávesnice, Přidat novou klávesnici a vyber **Diktuj**. Pak na ni klepni a zapni **Povolit plný přístup**.
+4. Při psaní přepni glóbusem na Diktuj, klepni na mikrofon a mluv. Druhé klepnutí text vloží.
 
-Tlačítko vpravo nahoře přepíná jazyk diktování CZ, EN, AUTO. Levé tlačítko při nahrávání ruší, po chybě pošle nahrávku znovu, jinak vezme zpět poslední diktát. Jedna nahrávka má nejvýš 3 minuty.
+## Instalace na Mac
 
-### Mac (Apple silicon, macOS 14 a novější)
+Potřebuješ Mac s Apple silicon a macOS 14 nebo novější.
 
 1. Otevři `Diktuj-Mac-AppleSilicon.dmg` a přetáhni Diktuj do Aplikací.
-2. Aplikace není notarizovaná, takže ji macOS napoprvé zablokuje. Povol ji v Nastavení systému, Soukromí a zabezpečení, **Přesto otevřít**.
+2. Aplikace není notarizovaná, takže ji macOS napoprvé zablokuje. Povolíš ji v Nastavení systému, Soukromí a zabezpečení, **Přesto otevřít**.
 3. V horní liště klepni na mikrofon, vlož klíč a povol mikrofon a Zpřístupnění.
-4. Kdekoli podrž ⌃⌥D a mluv. Po puštění se text vloží. Krátké klepnutí nahrávání zapne a další vypne.
+4. Kdekoli podrž <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>D</kbd> a mluv. Po puštění se text vloží.
 
-Klíče jsou jen v Klíčence, do repozitáře nepatří. Vlastní build na Macu: `bash scripts/build_ipa.sh` a `bash scripts/build_mac.sh`.
+## Bezplatné služby
 
-## English
+| Služba | Co je zdarma | Klíč |
+|---|---|---|
+| Groq Whisper | až 8 hodin zvuku denně | [console.groq.com](https://console.groq.com/keys) |
+| Google Gemini | bezplatný tarif s limity, data slouží ke zlepšování služeb | [aistudio.google.com](https://aistudio.google.com/apikey) |
+| ElevenLabs Scribe | asi 4,5 hodiny měsíčně, jen nekomerčně | [elevenlabs.io](https://elevenlabs.io/app/settings/api-keys) |
+| Deepgram Nova | jednorázový kredit 200 dolarů | [console.deepgram.com](https://console.deepgram.com) |
 
-A dictation keyboard for iPhone. Switch to it with the globe key, tap the microphone, speak, and punctuated text is inserted where you are typing. Transcription runs on Groq Whisper, Google Gemini, ElevenLabs Scribe or Deepgram Nova, all with a free tier or credit. If one runs out, the next service you have a key for is used.
+Stav z prosince 2026, limity si služby mění.
 
-1. Download `Diktuj.ipa` from **Releases** and open it in SideStore. If it asks about App Extensions, **keep them**, the keyboard is an extension.
-2. Open Diktuj, pick a service, paste its key and allow the microphone.
-3. Settings, General, Keyboard, Keyboards, Add New Keyboard, **Diktuj**. Then tap it and turn on **Allow Full Access**.
+## Soukromí
 
-**Mac (Apple silicon, macOS 14 or later):** open the DMG, drag Diktuj to Applications, allow it in System Settings, Privacy & Security, Open Anyway. Add a key from the menu bar icon, allow the microphone and Accessibility, then hold ⌃⌥D anywhere and speak.
+Nahrávka jde přímo do služby, kterou si vybereš, a při její chybě i do dalších, ke kterým máš klíč. Diktuj nemá vlastní server. Klíče jsou uložené v Klíčence zařízení.
 
-The iPhone version requires iOS 17 or later. Third party license: `THIRD_PARTY.md`.
+## Dobré vědět
+
+* Jde o ranou verzi. Chybu nahlas v [Issues](https://github.com/Berwiin/ios_dictation_advance/issues), ideálně s přesným zněním hlášky z klávesnice.
+* Jedna nahrávka má nejvýš 3 minuty na iPhonu a 10 minut na Macu.
+* V polích pro hesla iOS cizí klávesnice nenabízí.
+
+<details>
+<summary><b>Vlastní sestavení</b></summary>
+
+Na Macu s Xcode a Homebrew:
+
+```bash
+bash scripts/build_ipa.sh   # Diktuj.ipa
+bash scripts/build_mac.sh   # Diktuj-Mac-AppleSilicon.dmg
+```
+
+Na GitHubu se obojí sestaví samo po změně kódu, nebo ručně přes Actions, IPA, Run workflow.
+
+| Složka | Obsah |
+|---|---|
+| `Keyboard` | klávesnice pro iPhone |
+| `App` | aplikace pro iPhone s nastavením |
+| `Mac` | aplikace do horní lišty |
+| `Shared`, `SharedUI` | přepis, klíče a společné prvky |
+
+</details>
+
+Nahrávání v klávesnici vychází z projektu [ios-keyboard-dictation](https://github.com/stephancill/ios-keyboard-dictation) (MIT), viz [THIRD_PARTY.md](THIRD_PARTY.md).
