@@ -13,7 +13,8 @@ struct ContentView: View {
     @State private var testText = ""
 
     @AppStorage(SharedStore.Keys.interface, store: SharedStore.defaults) private var interface = "system"
-    @AppStorage(SharedStore.Keys.language, store: SharedStore.defaults) private var language = SharedStore.defaultLanguage
+    @AppStorage(SharedStore.Keys.firstLanguage, store: SharedStore.defaults) private var firstLanguage = SharedStore.defaultFirstLanguage
+    @AppStorage(SharedStore.Keys.secondLanguage, store: SharedStore.defaults) private var secondLanguage = SharedStore.defaultSecondLanguage
     @AppStorage(SharedStore.Keys.provider, store: SharedStore.defaults) private var provider = Provider.groq.rawValue
     @AppStorage(SharedStore.Keys.autoStart, store: SharedStore.defaults) private var autoStart = false
     @AppStorage(SharedStore.Keys.returnAfter, store: SharedStore.defaults) private var returnAfter = false
@@ -119,17 +120,10 @@ struct ContentView: View {
 
     private var settingsSection: some View {
         Section {
-            Picker(L("Jazyk diktování", "Dictation language"), selection: $language) {
-                Text("Čeština").tag("cs")
-                Text("English").tag("en")
-                Text("Slovenčina").tag("sk")
-                Text(L("Poznat sám", "Detect")).tag("auto")
-            }
-            Picker(L("Jazyk aplikace", "App language"), selection: $interface) {
-                Text(L("Podle systému", "System")).tag("system")
-                Text("Čeština").tag("cs")
-                Text("English").tag("en")
-            }
+            LanguagePicker(title: L("Jazyk diktování", "Dictation language"), selection: $firstLanguage)
+                .onChange(of: firstLanguage) { SharedStore.language = firstLanguage }
+            LanguagePicker(title: L("Druhý jazyk", "Second language"), selection: $secondLanguage)
+            InterfacePicker(selection: $interface)
             Picker(L("Přepisuje", "Transcribed by"), selection: $provider) {
                 ForEach(Provider.allCases) { Text($0.name).tag($0.rawValue) }
             }
@@ -138,9 +132,15 @@ struct ContentView: View {
         } header: {
             Text(L("Nastavení", "Settings"))
         } footer: {
-            if SharedStore.groupID == nil {
-                Text(L("Podpis aplikace nedovolil sdílení dat, klávesnice proto používá výchozí nastavení.",
-                       "The app signature did not allow data sharing, so the keyboard uses default settings."))
+            VStack(alignment: .leading, spacing: 8) {
+                Text(L("Tlačítko vpravo nahoře na klávesnici přepíná první jazyk, druhý jazyk a automatické rozpoznání.",
+                       "The button at the top right of the keyboard switches between the first language, the second one and detection."))
+                Text(L("Jestli jazyk funguje a jak dobře, záleží na službě, ke které máš klíč.",
+                       "Whether a language works, and how well, depends on the service your key belongs to."))
+                if SharedStore.groupID == nil {
+                    Text(L("Podpis aplikace nedovolil sdílení dat, klávesnice proto používá výchozí nastavení.",
+                           "The app signature did not allow data sharing, so the keyboard uses default settings."))
+                }
             }
         }
     }

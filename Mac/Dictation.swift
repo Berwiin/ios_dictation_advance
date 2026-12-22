@@ -32,7 +32,7 @@ final class Dictation: ObservableObject {
     func applyHotKey() {
         let combo = Self.savedCombo
         status = HotKey.shared.register(combo) ? "" :
-            L("Zkratku \(combo.title) už používá jiná aplikace.", "Another app already uses \(combo.title).")
+            String(format: L("Zkratku %@ už používá jiná aplikace.", "Another app already uses %@."), combo.title)
     }
 
     // MARK: - Ovládání

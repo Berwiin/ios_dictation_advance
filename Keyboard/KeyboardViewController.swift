@@ -23,7 +23,7 @@ final class KeyboardViewController: UIInputViewController {
     private let statusLabel = UILabel()
     private let pulse = UIView()
     private let micButton = UIButton(type: .custom)
-    private let languageButton = KeyButton(title: "CZ")
+    private let languageButton = KeyButton(title: "")
     private let sideButton = KeyButton(symbol: "arrow.uturn.backward")
     private let deleteButton = KeyButton(symbol: "delete.left")
     private let globeButton = KeyButton(symbol: "globe")
@@ -253,11 +253,10 @@ final class KeyboardViewController: UIInputViewController {
     }
 
     @objc private func languageTapped() {
-        switch SharedStore.language {
-        case "cs": SharedStore.language = "en"
-        case "en": SharedStore.language = "auto"
-        default: SharedStore.language = "cs"
-        }
+        let options = SharedStore.quickLanguages
+        let index = options.firstIndex(of: SharedStore.language) ?? options.count - 1
+        SharedStore.language = options[(index + 1) % options.count]
+        if phase == .idle { setStatus(Languages.name(SharedStore.language)) }
         render()
     }
 
@@ -387,9 +386,9 @@ final class KeyboardViewController: UIInputViewController {
         returnButton.accessibilityLabel = L("Nový řádek", "Return")
         spaceButton.setTitle(L("mezera", "space"), for: .normal)
 
-        let codes = ["cs": "CZ", "en": "EN", "sk": "SK"]
-        languageButton.setTitle(codes[SharedStore.language] ?? "AUTO", for: .normal)
+        languageButton.setTitle(Languages.shortLabel(SharedStore.language), for: .normal)
         languageButton.accessibilityLabel = L("Jazyk diktování", "Dictation language")
+        languageButton.accessibilityValue = Languages.name(SharedStore.language)
 
         let active = phase == .recording || phase == .starting
         let busy = phase == .transcribing || !capture.isReady

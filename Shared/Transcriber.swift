@@ -44,13 +44,9 @@ enum Transcriber {
 
     private static func groq(_ key: String, _ pcm: Data, _ language: String) async throws -> String {
         var fields = [("model", "whisper-large-v3"), ("response_format", "json"), ("temperature", "0")]
-        if language != "auto" { fields.append(("language", language)) }
-        // Ukázka stylu vede model k čárkám, otazníkům a velkým písmenům.
-        switch language {
-        case "cs": fields.append(("prompt", "Ahoj, jak se máš? Myslím, že dorazím v pět, ale ještě se ozvu."))
-        case "en": fields.append(("prompt", "Hi, how are you? I think I'll be there at five, but I'll let you know."))
-        default: break
-        }
+        // Whisper má pro javánštinu starší kód.
+        if language != Languages.auto { fields.append(("language", language == "jv" ? "jw" : language)) }
+        if let hint = Languages.styleHints[language] { fields.append(("prompt", hint)) }
         var request = URLRequest(url: URL(string: "https://api.groq.com/openai/v1/audio/transcriptions")!)
         request.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization")
         let json = try await send(&request, multipart: fields, pcm: pcm, provider: .groq)
@@ -60,7 +56,7 @@ enum Transcriber {
     private static func elevenLabs(_ key: String, _ pcm: Data, _ language: String) async throws -> String {
         var fields = [("model_id", "scribe_v3"), ("tag_audio_events", "false"),
                       ("timestamps_granularity", "none"), ("no_verbatim", "true")]
-        if language != "auto" { fields.append(("language_code", language)) }
+        if language != Languages.auto { fields.append(("language_code", language)) }
         var request = URLRequest(url: URL(string: "https://api.elevenlabs.io/v1/speech-to-text")!)
         request.setValue(key, forHTTPHeaderField: "xi-api-key")
         let json = try await send(&request, multipart: fields, pcm: pcm, provider: .elevenlabs)
@@ -70,10 +66,10 @@ enum Transcriber {
     private static func deepgram(_ key: String, _ pcm: Data, _ language: String) async throws -> String {
         var components = URLComponents(string: "https://api.deepgram.com/v1/listen")!
         components.queryItems = [
-            URLQueryItem(name: "model", value: "nova-3"),
+            URLQueryItem(name: "model", value: language == Languages.auto ? "nova-3-general" : "nova-3"),
             URLQueryItem(name: "smart_format", value: "true"),
             URLQueryItem(name: "punctuate", value: "true"),
-            language == "auto" ? URLQueryItem(name: "detect_language", value: "true")
+            language == Languages.auto ? URLQueryItem(name: "detect_language", value: "true")
                                : URLQueryItem(name: "language", value: language),
         ]
         var request = URLRequest(url: components.url!)
@@ -87,8 +83,7 @@ enum Transcriber {
     }
 
     private static func gemini(_ key: String, _ pcm: Data, _ language: String) async throws -> String {
-        let codes = ["cs": "cs-CZ", "sk": "sk-SK", "en": "en-US"]
-        let languages = codes[language].map { "\"\($0)\"" } ?? ""
+        let languages = Languages.gemini[language].map { "\"\($0)\"" } ?? ""
         // Režim SMART doplní interpunkci a vynechá zakoktání.
         var body = Data(#"{"contents":[{"parts":[{"inlineData":{"mimeType":"audio/wav","data":""#.utf8)
         body.append(wav(pcm).base64EncodedData())

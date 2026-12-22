@@ -12,7 +12,8 @@ A dictation keyboard for iPhone and a menu bar app for Mac. Speak, and punctuate
 ## Features
 
 * **Dictates inside the keyboard**, without jumping to another app.
-* **Czech, Slovak and English.** One button switches the dictation language.
+* **Dictates in about 100 languages.** Which ones work, and how well, depends on the service your key belongs to. A button on the keyboard switches between your first language, your second one and automatic detection.
+* **The app speaks 12 languages:** Czech, Slovak, English, German, Polish, Ukrainian, French, Spanish, Italian, Portuguese, Chinese and Japanese. Translation fixes are welcome in `Shared/Translations.json`.
 * **Four services with a free tier or credit.** If one fails or runs out, the next one you have a key for is used.
 * **Undo the last dictation**, and resend a recording after an error.
 

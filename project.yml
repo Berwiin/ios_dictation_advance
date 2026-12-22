@@ -7,14 +7,14 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.1.0"
+    MARKETING_VERSION: "1.2.0"
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1,2"
 targets:
   Diktuj:
     type: application
     platform: iOS
-    sources: [App, Shared, SharedUI]
+    sources: [App, Shared, SharedUI, Localized]
     dependencies:
       - target: DiktujKeyboard
     settings:
@@ -28,7 +28,7 @@ targets:
         CFBundleDisplayName: Diktuj
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        CFBundleLocalizations: [en, cs]
+        CFBundleLocalizations: [cs, sk, en, de, pl, uk, fr, es, it, pt, zh-Hans, ja]
         ITSAppUsesNonExemptEncryption: false
         NSMicrophoneUsageDescription: The Diktuj keyboard records your voice to turn it into text.
         UILaunchScreen: {}
@@ -58,12 +58,12 @@ targets:
           NSExtensionAttributes:
             IsASCIICapable: false
             PrefersRightToLeft: false
-            PrimaryLanguage: cs-CZ
+            PrimaryLanguage: mul
             RequestsOpenAccess: true
   DiktujMac:
     type: application
     platform: macOS
-    sources: [Mac, Shared, SharedUI]
+    sources: [Mac, Shared, SharedUI, Localized]
     settings:
       base:
         PRODUCT_NAME: Diktuj
@@ -76,7 +76,7 @@ targets:
         CFBundleDisplayName: Diktuj
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        CFBundleLocalizations: [en, cs]
+        CFBundleLocalizations: [cs, sk, en, de, pl, uk, fr, es, it, pt, zh-Hans, ja]
         LSUIElement: true
         LSApplicationCategoryType: public.app-category.productivity
         NSMicrophoneUsageDescription: Diktuj records your voice to turn it into text.

@@ -27,7 +27,7 @@ struct PanelView: View {
     @ObservedObject var dictation: Dictation
 
     @AppStorage(SharedStore.Keys.interface) private var interface = "system"
-    @AppStorage(SharedStore.Keys.language) private var language = SharedStore.defaultLanguage
+    @AppStorage(SharedStore.Keys.firstLanguage) private var firstLanguage = SharedStore.defaultFirstLanguage
     @AppStorage(SharedStore.Keys.provider) private var provider = Provider.groq.rawValue
     @AppStorage("hotKey") private var hotKey = HotKey.Combo.controlOptionD.rawValue
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
@@ -85,21 +85,13 @@ struct PanelView: View {
             Picker(L("Přepisuje", "Transcribed by"), selection: $provider) {
                 ForEach(Provider.allCases) { Text($0.name).tag($0.rawValue) }
             }
-            Picker(L("Jazyk diktování", "Dictation language"), selection: $language) {
-                Text("Čeština").tag("cs")
-                Text("English").tag("en")
-                Text("Slovenčina").tag("sk")
-                Text(L("Poznat sám", "Detect")).tag("auto")
-            }
+            LanguagePicker(title: L("Jazyk diktování", "Dictation language"), selection: $firstLanguage)
+                .onChange(of: firstLanguage) { SharedStore.language = firstLanguage }
             Picker(L("Zkratka", "Shortcut"), selection: $hotKey) {
                 ForEach(HotKey.Combo.allCases) { Text($0.title).tag($0.rawValue) }
             }
             .onChange(of: hotKey) { dictation.applyHotKey() }
-            Picker(L("Jazyk aplikace", "App language"), selection: $interface) {
-                Text(L("Podle systému", "System")).tag("system")
-                Text("Čeština").tag("cs")
-                Text("English").tag("en")
-            }
+            InterfacePicker(selection: $interface)
             Toggle(L("Spustit po přihlášení", "Launch at login"), isOn: $launchAtLogin)
                 .onChange(of: launchAtLogin) {
                     if launchAtLogin { try? SMAppService.mainApp.register() } else { try? SMAppService.mainApp.unregister() }

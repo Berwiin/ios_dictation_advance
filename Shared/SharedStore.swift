@@ -1,11 +1,6 @@
 import Foundation
 import Security
 
-/// Text rozhraní v češtině nebo angličtině podle nastavení aplikace.
-func L(_ czech: String, _ english: String) -> String {
-    SharedStore.interfaceIsCzech ? czech : english
-}
-
 /// Nastavení a API klíč společné pro aplikaci a klávesnici.
 enum SharedStore {
     private static let baseGroup = "group.cz.berwiin.diktuj"
@@ -100,28 +95,39 @@ enum SharedStore {
 
     enum Keys {
         static let interface = "interface"
+        /// Právě zapnutý jazyk, mění ho i tlačítko na klávesnici.
         static let language = "language"
+        static let firstLanguage = "firstLanguage"
+        static let secondLanguage = "secondLanguage"
         static let provider = "provider"
         static let autoStart = "autoStart"
         static let returnAfter = "returnAfter"
     }
 
-    static let defaultLanguage = "cs"
 
-    static var interfaceIsCzech: Bool {
-        switch defaults.string(forKey: Keys.interface) {
-        case "cs": return true
-        case "en": return false
-        default:
-            let system = Locale.preferredLanguages.first ?? "en"
-            return system.hasPrefix("cs") || system.hasPrefix("sk")
-        }
+    static var interfaceLanguage: String {
+        if let chosen = defaults.string(forKey: Keys.interface), Languages.main.contains(chosen) { return chosen }
+        return Languages.system.first { Languages.main.contains($0) } ?? "en"
     }
+
+    static let defaultFirstLanguage = Languages.system.first ?? "en"
+    static let defaultSecondLanguage = Languages.system.dropFirst().first
+        ?? (defaultFirstLanguage == "en" ? Languages.auto : "en")
 
     static var language: String {
-        get { defaults.string(forKey: Keys.language) ?? defaultLanguage }
+        get { defaults.string(forKey: Keys.language) ?? defaults.string(forKey: Keys.firstLanguage) ?? defaultFirstLanguage }
         set { defaults.set(newValue, forKey: Keys.language) }
     }
+
+    /// Jazyky, mezi kterými přepíná tlačítko na klávesnici.
+    static var quickLanguages: [String] {
+        let first = defaults.string(forKey: Keys.firstLanguage) ?? defaultFirstLanguage
+        let second = defaults.string(forKey: Keys.secondLanguage) ?? defaultSecondLanguage
+        var result: [String] = []
+        for code in [first, second, Languages.auto] where !result.contains(code) { result.append(code) }
+        return result
+    }
+
     static var provider: Provider { Provider(rawValue: defaults.string(forKey: Keys.provider) ?? "") ?? .groq }
     static var autoStart: Bool { defaults.bool(forKey: Keys.autoStart) }
     static var returnAfter: Bool { defaults.bool(forKey: Keys.returnAfter) }

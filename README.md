@@ -12,7 +12,8 @@ Diktovací klávesnice pro iPhone a aplikace do horní lišty na Macu. Mluvíš 
 ## Co umí
 
 * **Diktuje přímo v klávesnici**, bez přeskakování do jiné aplikace.
-* **Česky, slovensky a anglicky.** Jazyk diktování přepneš jedním tlačítkem.
+* **Diktuje zhruba ve 100 jazycích.** Které fungují a jak dobře, záleží na službě, ke které máš klíč. Tlačítko na klávesnici přepíná první jazyk, druhý jazyk a automatické rozpoznání.
+* **Aplikace ve 12 jazycích:** čeština, slovenština, angličtina, němčina, polština, ukrajinština, francouzština, španělština, italština, portugalština, čínština a japonština.
 * **Čtyři služby s bezplatným tarifem nebo kreditem.** Když jedna selže nebo jí dojde limit, použije se další, ke které máš klíč.
 * **Vrátí poslední diktát** a po chybě pošle nahrávku znovu.
 
@@ -73,6 +74,7 @@ Na GitHubu se obojí sestaví samo po změně kódu, nebo ručně přes Actions,
 | `App` | aplikace pro iPhone s nastavením |
 | `Mac` | aplikace do horní lišty |
 | `Shared`, `SharedUI` | přepis, klíče a společné prvky |
+| `Shared/Translations.json` | překlady aplikace, opravy jsou vítané |
 
 </details>
 
