@@ -1018,5 +1018,17 @@
   "pt": "Apoia-me",
   "zh": "支持我",
   "ja": "応援する"
+ },
+ "A star on GitHub helps too.": {
+  "sk": "Pomôže aj hviezdička na GitHube.",
+  "de": "Auch ein Stern auf GitHub hilft.",
+  "pl": "Gwiazdka na GitHubie też pomaga.",
+  "uk": "Зірочка на GitHub теж допомагає.",
+  "fr": "Une étoile sur GitHub aide aussi.",
+  "es": "Una estrella en GitHub también ayuda.",
+  "it": "Anche una stella su GitHub aiuta.",
+  "pt": "Uma estrela no GitHub também ajuda.",
+  "zh": "在 GitHub 上点个星也很有帮助。",
+  "ja": "GitHubのスターも励みになります。"
  }
 }

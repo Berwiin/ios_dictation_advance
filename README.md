@@ -78,6 +78,8 @@ Na GitHubu se obojí sestaví samo po změně kódu, nebo ručně přes Actions,
 
 </details>
 
+Nahrávání v klávesnici vychází z projektu [ios-keyboard-dictation](https://github.com/stephancill/ios-keyboard-dictation) (MIT), viz [THIRD_PARTY.md](THIRD_PARTY.md).
+
 <p align="center"><a href="https://ko-fi.com/martinfilip"><img src="docs/kofi-cs.svg" width="760" alt="Tenhle projekt běží na kafe. Podpoř ho na Ko-fi, ko-fi.com/martinfilip"></a></p>
 
-Nahrávání v klávesnici vychází z projektu [ios-keyboard-dictation](https://github.com/stephancill/ios-keyboard-dictation) (MIT), viz [THIRD_PARTY.md](THIRD_PARTY.md).
+<p align="center">⭐ <a href="https://github.com/Berwiin/ios_dictation_advance">Pomůže i hvězdička na GitHubu.</a></p>

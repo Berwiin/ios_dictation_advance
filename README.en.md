@@ -58,6 +58,8 @@ Recordings go straight to the service you choose and, if it fails, to the others
 
 To build it yourself on a Mac with Xcode and Homebrew, run `bash scripts/build_ipa.sh` or `bash scripts/build_mac.sh`.
 
+In-keyboard recording is based on [ios-keyboard-dictation](https://github.com/stephancill/ios-keyboard-dictation) (MIT), see [THIRD_PARTY.md](THIRD_PARTY.md).
+
 <p align="center"><a href="https://ko-fi.com/martinfilip"><img src="docs/kofi-en.svg" width="760" alt="This project runs on coffee. Support it on Ko-fi, ko-fi.com/martinfilip"></a></p>
 
-In-keyboard recording is based on [ios-keyboard-dictation](https://github.com/stephancill/ios-keyboard-dictation) (MIT), see [THIRD_PARTY.md](THIRD_PARTY.md).
+<p align="center">⭐ <a href="https://github.com/Berwiin/ios_dictation_advance">A star on GitHub helps too.</a></p>

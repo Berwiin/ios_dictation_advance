@@ -16,6 +16,18 @@ struct SupportCard: View {
     }()
 
     var body: some View {
+        VStack(spacing: 12) {
+            card
+            Link(destination: URL(string: "https://github.com/Berwiin/ios_dictation_advance")!) {
+                Label(L("Pomůže i hvězdička na GitHubu.", "A star on GitHub helps too."), systemImage: "star.fill")
+                    .font(.footnote)
+            }
+            .buttonStyle(.borderless)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private var card: some View {
         Link(destination: Self.url) {
             VStack(spacing: 14) {
                 HStack(alignment: .top, spacing: 14) {
