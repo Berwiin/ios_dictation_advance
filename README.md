@@ -5,7 +5,7 @@
   <a href="https://github.com/Berwiin/ios_dictation_advance/releases/latest/download/Diktuj-Mac-AppleSilicon.dmg"><img src="https://img.shields.io/badge/Mac_Apple_silicon-Stáhnout_DMG-22160c?style=for-the-badge&logo=apple&logoColor=white" alt="Stáhnout pro Mac"></a>
 </p>
 
-<p align="center"><b>Česky</b> · <a href="README.en.md">English</a></p>
+<p align="center"><b>Česky</b> · <a href="README.en.md">English</a> · <a href="https://ko-fi.com/martinfilip">Podpořit</a></p>
 
 Diktovací klávesnice pro iPhone a aplikace do horní lišty na Macu. Mluvíš a text se i s interpunkcí vloží tam, kde právě píšeš: do Zpráv, Poznámek nebo mailu.
 
@@ -77,5 +77,7 @@ Na GitHubu se obojí sestaví samo po změně kódu, nebo ručně přes Actions,
 | `Shared/Translations.json` | překlady aplikace, opravy jsou vítané |
 
 </details>
+
+<p align="center"><a href="https://ko-fi.com/martinfilip"><img src="docs/kofi-cs.svg" width="760" alt="Tenhle projekt běží na kafe. Podpoř ho na Ko-fi, ko-fi.com/martinfilip"></a></p>
 
 Nahrávání v klávesnici vychází z projektu [ios-keyboard-dictation](https://github.com/stephancill/ios-keyboard-dictation) (MIT), viz [THIRD_PARTY.md](THIRD_PARTY.md).

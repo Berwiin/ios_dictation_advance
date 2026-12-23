@@ -5,7 +5,7 @@
   <a href="https://github.com/Berwiin/ios_dictation_advance/releases/latest/download/Diktuj-Mac-AppleSilicon.dmg"><img src="https://img.shields.io/badge/Mac_Apple_silicon-Download_DMG-22160c?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac"></a>
 </p>
 
-<p align="center"><a href="README.md">Česky</a> · <b>English</b></p>
+<p align="center"><a href="README.md">Česky</a> · <b>English</b> · <a href="https://ko-fi.com/martinfilip">Support</a></p>
 
 A dictation keyboard for iPhone and a menu bar app for Mac. Speak, and punctuated text is inserted right where you are typing: Messages, Notes or Mail.
 
@@ -57,5 +57,7 @@ Recordings go straight to the service you choose and, if it fails, to the others
 * iOS does not offer third party keyboards in password fields.
 
 To build it yourself on a Mac with Xcode and Homebrew, run `bash scripts/build_ipa.sh` or `bash scripts/build_mac.sh`.
+
+<p align="center"><a href="https://ko-fi.com/martinfilip"><img src="docs/kofi-en.svg" width="760" alt="This project runs on coffee. Support it on Ko-fi, ko-fi.com/martinfilip"></a></p>
 
 In-keyboard recording is based on [ios-keyboard-dictation](https://github.com/stephancill/ios-keyboard-dictation) (MIT), see [THIRD_PARTY.md](THIRD_PARTY.md).
