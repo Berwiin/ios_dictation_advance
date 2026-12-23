@@ -39,6 +39,7 @@ struct PanelView: View {
                 KeyEditor(provider: Provider(rawValue: provider) ?? .groq) { _ in }
                     .id(provider + interface)
                 settings
+                Section { SupportCard() }
             }
             .formStyle(.grouped)
             Button(L("Ukončit Diktuj", "Quit Diktuj")) { NSApplication.shared.terminate(nil) }

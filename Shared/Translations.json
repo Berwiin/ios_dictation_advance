@@ -982,5 +982,41 @@
   "pt": "O botão no canto superior direito do teclado alterna entre o primeiro idioma, o segundo e a deteção.",
   "zh": "键盘右上角的按钮可在第一语言、第二语言和自动检测之间切换。",
   "ja": "キーボード右上のボタンで、第1言語、第2言語、自動検出を切り替えます。"
+ },
+ "This project runs on coffee": {
+  "sk": "Tento projekt beží na káve",
+  "de": "Dieses Projekt läuft mit Kaffee",
+  "pl": "Ten projekt działa na kawie",
+  "uk": "Цей проєкт працює на каві",
+  "fr": "Ce projet carbure au café",
+  "es": "Este proyecto funciona con café",
+  "it": "Questo progetto va a caffè",
+  "pt": "Este projeto funciona a café",
+  "zh": "这个项目靠咖啡驱动",
+  "ja": "このプロジェクトはコーヒーで動いています"
+ },
+ "Free for everyone. If it saves you typing, buy me one.": {
+  "sk": "Je zadarmo pre všetkých. Ak ti šetrí písanie, kúp mi jednu.",
+  "de": "Kostenlos für alle. Wenn es dir Tippen erspart, spendier mir einen.",
+  "pl": "Darmowy dla wszystkich. Jeśli oszczędza ci pisania, postaw mi kawę.",
+  "uk": "Безкоштовно для всіх. Якщо це економить тобі час, пригости мене кавою.",
+  "fr": "Gratuit pour tous. S’il vous évite de taper, offrez-m’en un.",
+  "es": "Gratis para todos. Si te ahorra escribir, invítame a uno.",
+  "it": "Gratis per tutti. Se ti fa scrivere meno, offrimene uno.",
+  "pt": "Grátis para todos. Se te poupa escrita, oferece-me um.",
+  "zh": "对所有人免费。如果它帮你省了打字，请我喝一杯吧。",
+  "ja": "誰でも無料です。入力の手間が省けたら、一杯おごってください。"
+ },
+ "Support Me": {
+  "sk": "Podpor ma",
+  "de": "Unterstütze mich",
+  "pl": "Wesprzyj mnie",
+  "uk": "Підтримати",
+  "fr": "Me soutenir",
+  "es": "Apóyame",
+  "it": "Sostienimi",
+  "pt": "Apoia-me",
+  "zh": "支持我",
+  "ja": "応援する"
  }
 }

@@ -27,6 +27,9 @@ struct ContentView: View {
                 keyboardSection
                 testSection
                 settingsSection
+                Section { SupportCard() }
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
             }
             .navigationTitle("Diktuj")
             .scrollDismissesKeyboard(.interactively)
